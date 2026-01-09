@@ -1,29 +1,13 @@
-# Descrición
+# IA Avanzada Autonomously Moving Agents
+### Cambios en el proyecto
 
-Emprega este arquivo para describir os cambios do teu proxecto.
+- He descargado e importado un pack de assets de oficina y he creado un escenario con paredes, suelo, algún mueble y arboles.
+- Al objeto padre de todos los tipos de suelo le puse un **NavMesh Surface** con todo por defecto e hice un bake.
+- A ciertos objetos, árboles y muebles de oficina, le puse un tag "hide" para que el estado de HideState pueda tener una referencia a ellos (lista).
+- Creé un objeto jugador "Player" con collider, rigidbody, el script de "PlayerController" y le puse el tag de "Player". Puse la cámara principal por debajo de este objeto y la coloqué por encima y detrás del jugador para tener una perspectiva de tercera persona.
+- Luego he creado unos "Hiders" (npc que se esconde) con el tag "hider". A estos les puse el script de StateMachine y otro script "NPC_AI" el cual guarda ciertos parámetros vínculados al NPC como el jugador, el sitio a donde ir cuando les pillan, las distancias y águlos de visión, entre otros. LLevan también un collider y un NavMesh Agent, al cuál subí la velocidad.
+- Creé 3 archivos: State, StateMachine, y NPC_AI. State maneja todo el tema de estados y es donde va toda la lógica de acciones del personaje. StateMachine es el que permite gestionar esos estados. NPC_AI es el script "personal" del npc donde englobamos sus variables y eventos de collision.
+- En el archivo State tenemos la clase base y luego tres estados que herredan de esta: HideState, FleeState, CaughtState. HideState controla como el NPC se esconde del jugador, lista los escondites, escoge una de forma aleatoria y luego envía el npc hácia el. Este es el primer estado al que entra el StateMachine. El fleeState se activa cuando el npc ve al jugador mediante un rayo (posición futura), el npc huye en la dirección contraria x distancia y cuando ya no ve al jugador vuelve a pasar al estado de esconderse. El CaughtState se activa cuando el jugador alcanza al npc y collisiona con él, el npc cambia al color rojo y es enviado a la "zona fuera de juego".
+- Aparte tenemos dos funciones **helper**: "FaceSeeker" el cual hace que el NPC mire hacia el jugador, especialmente útil cuando usamos el rayo. La otra es "CanSeeTarget" el cual establece si el NPC ve al jugador o no. Esto lo hace usando un rayo cuando el jugador está dentro de su rango de visibilidad.
 
-Utiliza o formato en markdown coas marcas básicas que aparecen no seguinte exemplo:
-
-# Título principal
-## Subtítulo
-
-Texto normal con **negriña** e *cursiva*.
-
-- Lista 1
-- Lista 2
-
-[Ligazón](https://exemplo.com)
-
-
-```csharp
-using UnityEngine;
-
-public class OlaMundo : MonoBehaviour
-{
-    void Start()
-    {
-        Debug.Log("Ola, mundo desde C#!");
-    }
-}
-
-```
+[Vínculo al repositorio en Github](https://github.com/jnomada/IAAutonomouslyMovingAgents)
